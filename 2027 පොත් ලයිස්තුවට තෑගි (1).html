@@ -1,0 +1,1941 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2027 පොත් ලයිස්තුවට තෑගි</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Sinhala & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 55%, #020617 100%);
+            min-height: 100vh;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        .num-font {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', sans-serif;
+        }
+        /* Explicit responsive grid for 00-99 so it never collapses */
+        .grid-100-layout {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 0.5rem;
+        }
+        @media (min-width: 640px) {
+            .grid-100-layout {
+                grid-template-columns: repeat(10, minmax(0, 1fr));
+                gap: 0.625rem;
+            }
+        }
+        /* Explicit responsive grid for 01-25 */
+        .grid-25-layout {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 0.625rem;
+        }
+        @media (min-width: 640px) {
+            .grid-25-layout {
+                gap: 0.875rem;
+            }
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: floatSlow 3.2s ease-in-out infinite;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 18px rgba(245, 158, 11, 0.35); }
+            50% { box-shadow: 0 0 32px rgba(245, 158, 11, 0.8); }
+        }
+        .mystery-glow {
+            animation: pulseGlow 2.3s infinite;
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.95) translateY(8px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop {
+            animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes blinkBanner {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+                box-shadow: 0 0 18px rgba(251, 191, 36, 0.45);
+            }
+            50% {
+                opacity: 0.35;
+                transform: scale(0.985);
+                box-shadow: 0 0 6px rgba(251, 191, 36, 0.15);
+            }
+        }
+        .animate-blink-gifts {
+            animation: blinkBanner 1.15s ease-in-out infinite;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.6); }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-500 selection:text-slate-950">
+
+    <!-- MAIN WRAPPER -->
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col items-center">
+
+        <!-- ================================================================= -->
+        <!-- 1. HEADER & STEALTH 7-CLICK LOGO                                  -->
+        <!-- ================================================================= -->
+        <header class="w-full flex flex-col items-center text-center mb-5 sm:mb-7">
+            <div id="brandLogoTrigger" class="cursor-pointer select-none transition-transform active:scale-95 duration-150 mb-3 rounded-full p-1 bg-black shadow-2xl border-2 border-amber-500/30 hover:border-amber-400/70">
+                <img id="customLogoImg" src="" alt="ONE TEAM BOOK SHOP" class="hidden w-28 h-28 sm:w-36 sm:h-36 rounded-full object-cover">
+                <svg id="defaultLogoSvg" viewBox="0 0 400 400" class="w-28 h-28 sm:w-36 sm:h-36 rounded-full" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="navyGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#1e3a5f"/>
+                            <stop offset="100%" stop-color="#0f233c"/>
+                        </linearGradient>
+                        <linearGradient id="goldPages" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#8c6d23"/>
+                            <stop offset="30%" stop-color="#e5c76b"/>
+                            <stop offset="50%" stop-color="#fff0b3"/>
+                            <stop offset="70%" stop-color="#d4af37"/>
+                            <stop offset="100%" stop-color="#7a5c18"/>
+                        </linearGradient>
+                        <filter id="dropShadow" x="-10%" y="-10%" width="120%" height="120%">
+                            <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.7"/>
+                        </filter>
+                    </defs>
+                    <circle cx="200" cy="200" r="200" fill="#000000"/>
+                    <text x="200" y="76" text-anchor="middle" fill="#60a5fa" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="21" letter-spacing="2">ONE TEAM</text>
+                    <text x="200" y="114" text-anchor="middle" fill="#93c5fd" font-family="Georgia, serif" font-weight="900" font-size="35" letter-spacing="2.5">BOOK SHOP</text>
+                    <path d="M106 196 H294 V268 L200 292 L106 268 Z" fill="url(#navyGrad)" stroke="#2b4c78" stroke-width="1.5"/>
+                    <polygon points="122,146 278,146 312,190 88,190" fill="#162942"/>
+                    <!-- Awning Stripes -->
+                    <polygon points="122,146 139.3,146 112.9,190 88,190" fill="#dc2626"/>
+                    <path d="M88,190 H112.9 V204 A12.45,12 0 0,1 88,204 Z" fill="#b91c1c"/>
+                    <polygon points="139.3,146 156.6,146 137.8,190 112.9,190" fill="#f8fafc"/>
+                    <path d="M112.9,190 H137.8 V204 A12.45,12 0 0,1 112.9,204 Z" fill="#e2e8f0"/>
+                    <polygon points="156.6,146 174,146 162.7,190 137.8,190" fill="#dc2626"/>
+                    <path d="M137.8,190 H162.7 V204 A12.45,12 0 0,1 137.8,204 Z" fill="#b91c1c"/>
+                    <polygon points="174,146 191.3,146 187.5,190 162.7,190" fill="#f8fafc"/>
+                    <path d="M162.7,190 H187.5 V204 A12.4,12 0 0,1 162.7,204 Z" fill="#e2e8f0"/>
+                    <polygon points="191.3,146 208.7,146 212.5,190 187.5,190" fill="#dc2626"/>
+                    <path d="M187.5,190 H212.5 V204 A12.5,12 0 0,1 187.5,204 Z" fill="#b91c1c"/>
+                    <polygon points="208.7,146 226,146 237.3,190 212.5,190" fill="#f8fafc"/>
+                    <path d="M212.5,190 H237.3 V204 A12.4,12 0 0,1 212.5,204 Z" fill="#e2e8f0"/>
+                    <polygon points="226,146 243.4,146 262.2,190 237.3,190" fill="#dc2626"/>
+                    <path d="M237.3,190 H262.2 V204 A12.45,12 0 0,1 237.3,204 Z" fill="#b91c1c"/>
+                    <polygon points="243.4,146 260.7,146 287.1,190 262.2,190" fill="#f8fafc"/>
+                    <path d="M262.2,190 H287.1 V204 A12.45,12 0 0,1 262.2,204 Z" fill="#e2e8f0"/>
+                    <polygon points="260.7,146 278,146 312,190 287.1,190" fill="#dc2626"/>
+                    <path d="M287.1,190 H312 V204 A12.45,12 0 0,1 287.1,204 Z" fill="#b91c1c"/>
+                    <!-- Sinhala Shop Name -->
+                    <text x="200" y="244" text-anchor="middle" fill="#ffffff" filter="url(#dropShadow)" font-family="'Noto Sans Sinhala', sans-serif" font-weight="800" font-size="31">පොත් කඩේ</text>
+                    <!-- Open Golden Book -->
+                    <path d="M98,266 Q155,274 200,295 Q245,274 302,266 L302,286 Q245,293 200,312 Q155,293 98,286 Z" fill="#0f233c" stroke="#2d4f7c" stroke-width="1.5"/>
+                    <path d="M102,263 Q155,271 200,291 Q245,271 298,263 L298,280 Q245,287 200,305 Q155,287 102,280 Z" fill="url(#goldPages)"/>
+                    <path d="M104,269 Q155,277 200,296 Q245,277 296,269" fill="none" stroke="#6b5012" stroke-width="1"/>
+                    <path d="M104,274 Q155,282 200,300 Q245,282 296,274" fill="none" stroke="#6b5012" stroke-width="1"/>
+                    <text x="200" y="352" text-anchor="middle" fill="#93c5fd" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="27" letter-spacing="3">ATABAGE</text>
+                </svg>
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-300 bg-clip-text text-transparent drop-shadow-sm">
+                2027 පොත් ලයිස්තුවට තෑගි
+            </h1>
+        </header>
+
+        <!-- ================================================================= -->
+        <!-- 2. 4-CARD GIFT SLIDESHOW (ONLY IMAGE + NAME)                      -->
+        <!-- ================================================================= -->
+        <section class="w-full mb-6 sm:mb-8">
+            <div class="flex justify-center mb-2.5">
+                <div class="animate-blink-gifts inline-flex items-center justify-center px-5 py-1.5 rounded-full bg-gradient-to-r from-amber-500/25 via-yellow-400/30 to-amber-500/25 border border-amber-400/70">
+                    <span class="text-sm sm:text-base font-extrabold tracking-wide text-amber-200">
+                        දැනට ඉතිරි තෑගි
+                    </span>
+                </div>
+            </div>
+            <div class="relative bg-slate-900/75 backdrop-blur-md border border-slate-800 rounded-2xl p-3 sm:p-4 shadow-xl">
+                <button type="button" onclick="prevSlide()" aria-label="පෙර" class="absolute left-1 sm:left-2 top-1/2 -translate-y-1/2 z-10 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-950/90 hover:bg-amber-500 hover:text-slate-950 text-white border border-slate-700 flex items-center justify-center shadow-lg transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+
+                <div id="slideshowGrid" class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 px-6 sm:px-9">
+                    <!-- 4 Gift Cards injected here -->
+                </div>
+
+                <button type="button" onclick="nextSlide()" aria-label="ඊළඟ" class="absolute right-1 sm:right-2 top-1/2 -translate-y-1/2 z-10 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-950/90 hover:bg-amber-500 hover:text-slate-950 text-white border border-slate-700 flex items-center justify-center shadow-lg transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 3. INTERACTIVE NUMBER & GIFT SELECTION STAGES                     -->
+        <!-- ================================================================= -->
+        <main class="w-full">
+
+            <!-- STAGE 1: 00 TO 99 NUMBERS GRID (IMMEDIATELY VISIBLE ON LOAD) -->
+            <section id="step1View" class="bg-slate-900/90 backdrop-blur-md border-2 border-amber-500/30 rounded-3xl p-4 sm:p-6 shadow-2xl">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-800">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-full bg-amber-400 text-slate-950 font-black flex items-center justify-center num-font text-sm shadow">1</span>
+                        <h2 class="text-lg sm:text-2xl font-extrabold text-white">00 සිට 99 දක්වා කැමති අංකයක් තෝරන්න</h2>
+                    </div>
+                    <span class="text-xs sm:text-sm text-amber-300 font-bold bg-amber-500/15 px-3.5 py-1.5 rounded-full border border-amber-500/30">
+                        ඔබේ වාසනාවන්ත අංකය මත ක්ලික් කරන්න
+                    </span>
+                </div>
+
+                <!-- 100 Numbers Grid (00 - 99) -->
+                <div id="grid100" class="grid-100-layout">
+                    <!-- Rendered immediately on page load -->
+                </div>
+            </section>
+
+            <!-- STAGE 2: 01 TO 25 SUB-NUMBERS GRID -->
+            <section id="step2View" class="hidden animate-pop bg-slate-900/90 backdrop-blur-md border-2 border-indigo-500/40 rounded-3xl p-4 sm:p-6 shadow-2xl">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-3 mb-5 pb-3 border-b border-slate-800">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-full bg-amber-400 text-slate-950 font-black flex items-center justify-center num-font text-base shadow">2</span>
+                        <div>
+                            <h2 class="text-lg sm:text-2xl font-extrabold text-white">01 සිට 25 දක්වා අංක 25 න් එකක් තෝරන්න</h2>
+                            <p class="text-xs sm:text-sm text-slate-300">තෝරාගත් කොටුව: <span id="selected100Badge" class="text-amber-400 font-black num-font text-base">00</span></p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="resetToStep1()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold border border-slate-700 transition flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                        ආපසු (00-99)
+                    </button>
+                </div>
+
+                <!-- 25 Sequential Numbers Grid (01 - 25) -->
+                <div id="grid25" class="grid-25-layout max-w-2xl mx-auto my-2">
+                    <!-- Rendered when an outer number is selected -->
+                </div>
+            </section>
+
+            <!-- STAGE 4: 3 GIFTS SELECTION (2 VISIBLE + 1 HIDDEN MYSTERY GIFT) -->
+            <section id="step3View" class="hidden animate-pop bg-slate-900/90 backdrop-blur-md border-2 border-amber-500/40 rounded-3xl p-4 sm:p-7 shadow-2xl">
+                <div class="text-center mb-6">
+                    <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm font-bold mb-2">
+                        <span>කොටුව: <span id="selectedOuterBadge" class="num-font text-amber-300">00</span></span>
+                        <span>•</span>
+                        <span>අංකය: <span id="selected25Badge" class="num-font text-amber-300">00</span></span>
+                        <span>•</span>
+                        <span id="activeCustomerBadge" class="text-white"></span>
+                    </div>
+                    <h2 class="text-xl sm:text-3xl font-extrabold text-white">
+                        පහත තෑගි 3 න් ඔබ කැමති 1 තෑග්ගක් තෝරාගන්න!
+                    </h2>
+                </div>
+
+                <!-- 3 Gift Cards -->
+                <div id="threeGiftsGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 max-w-4xl mx-auto">
+                    <!-- 3 Gift cards injected here -->
+                </div>
+
+                <!-- Winner Celebration Footer -->
+                <div id="winnerFooter" class="hidden mt-7 text-center animate-pop bg-gradient-to-r from-amber-500/15 via-yellow-500/25 to-amber-500/15 border border-amber-400/50 rounded-2xl p-5">
+                    <p class="text-amber-300 font-bold text-sm sm:text-base mb-1">සුභ පැතුම්! ඔබ දිනාගත් තෑග්ග:</p>
+                    <h3 id="wonGiftTitle" class="text-2xl sm:text-3xl font-black text-white mb-4"></h3>
+                    <button type="button" onclick="resetToStep1()" class="px-7 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-extrabold shadow-xl transition transform hover:scale-105 active:scale-95">
+                        ඊළඟ වාරය සඳහා මුලට යන්න
+                    </button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: FULL-SCREEN GIFT LIGHTBOX SLIDESHOW                           -->
+    <!-- ===================================================================== -->
+    <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-lg flex flex-col items-center justify-center p-4">
+        <button type="button" onclick="closeLightbox()" class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-slate-800/90 hover:bg-red-500 text-white flex items-center justify-center text-xl font-bold shadow-lg transition">
+            ✕
+        </button>
+
+        <div class="relative w-full max-w-3xl flex flex-col items-center">
+            <div class="relative w-full aspect-[4/3] max-h-[68vh] rounded-3xl overflow-hidden bg-slate-900 border border-slate-700 shadow-2xl flex items-center justify-center">
+                <img id="lightboxImg" src="" alt="" class="w-full h-full object-contain">
+                
+                <button type="button" onclick="prevLightbox()" class="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-slate-950/80 hover:bg-amber-500 hover:text-slate-950 text-white border border-slate-700 flex items-center justify-center shadow-xl transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+                <button type="button" onclick="nextLightbox()" class="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-slate-950/80 hover:bg-amber-500 hover:text-slate-950 text-white border border-slate-700 flex items-center justify-center shadow-xl transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+
+            <div class="mt-4 text-center">
+                <h3 id="lightboxTitle" class="text-xl sm:text-3xl font-extrabold text-amber-300"></h3>
+                <p id="lightboxCounter" class="text-xs sm:text-sm text-slate-400 mt-1 num-font"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: CUSTOMER DETAILS FORM (NAME, PHONE, BILL NUMBER)             -->
+    <!-- ===================================================================== -->
+    <div id="customerDetailsModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="animate-pop w-full max-w-md bg-slate-900 border border-slate-700 rounded-3xl p-6 shadow-2xl">
+            <div class="text-center mb-4">
+                <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center mx-auto mb-3">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-1">පාරිභෝගික විස්තර ඇතුළත් කරන්න</h3>
+                <p class="text-xs sm:text-sm text-slate-400">
+                    තෝරාගත් කොටුව: <span id="modalSelectedOuter" class="text-amber-400 font-bold num-font">00</span> | 
+                    අංකය: <span id="modalSelected25" class="text-amber-400 font-bold num-font">00</span>
+                </p>
+            </div>
+
+            <form id="customerDetailsForm" onsubmit="submitCustomerDetails(event)" class="space-y-3.5 text-left">
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">පාරිභෝගිකයාගේ නම *</label>
+                    <input id="custNameInput" type="text" required placeholder="උදා: කසුන් පෙරේරා" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm sm:text-base text-white outline-none transition">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">දුරකථන අංකය *</label>
+                    <input id="custPhoneInput" type="tel" required placeholder="උදා: 0771234567" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm sm:text-base text-white num-font outline-none transition">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">බිල්පත් අංකය *</label>
+                    <input id="custBillInput" type="text" required placeholder="උදා: INV-1045" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm sm:text-base text-white num-font uppercase outline-none transition">
+                </div>
+
+                <p id="custFormError" class="hidden text-xs text-red-400 font-semibold text-center pt-1"></p>
+
+                <div class="grid grid-cols-2 gap-3 pt-2">
+                    <button type="button" onclick="closeCustomerModal()" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold transition">
+                        අවලංගු කරන්න
+                    </button>
+                    <button type="submit" class="py-3 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-extrabold shadow-lg transition">
+                        තෑගි බලන්න ➔
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: STEALTH SECRET NUMBER ENTRY (NO RESTRICTED WORDS)            -->
+    <!-- ===================================================================== -->
+    <div id="stealthPinModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="animate-pop w-full max-w-xs bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-2xl text-center">
+            <div class="w-12 h-12 rounded-full bg-slate-800 text-amber-400 flex items-center justify-center mx-auto mb-2">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </div>
+            <p class="text-xs font-bold text-slate-400">රහස්‍ය අංකය ඇතුළත් කරන්න</p>
+
+            <!-- Dots Display -->
+            <div id="pinDotsDisplay" class="flex justify-center gap-3 my-4">
+                <span class="w-3.5 h-3.5 rounded-full bg-slate-700 transition-colors"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-slate-700 transition-colors"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-slate-700 transition-colors"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-slate-700 transition-colors"></span>
+            </div>
+            <p id="pinErrorMsg" class="h-5 text-xs text-red-400 font-semibold mb-2"></p>
+
+            <!-- Numeric Keypad -->
+            <div class="grid grid-cols-3 gap-2.5 mb-2 num-font">
+                <button type="button" onclick="pressPinDigit('1')" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xl font-bold">1</button>
+                <button type="button" onclick="pressPinDigit('2')" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xl font-bold">2</button>
+                <button type="button" onclick="pressPinDigit('3')" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xl font-bold">3</button>
+                <button type="button" onclick="pressPinDigit('4')" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xl font-bold">4</button>
+                <button type="button" onclick="pressPinDigit('5')" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xl font-bold">5</button>
+                <button type="button" onclick="pressPinDigit('6')" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xl font-bold">6</button>
+                <button type="button" onclick="pressPinDigit('7')" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xl font-bold">7</button>
+                <button type="button" onclick="pressPinDigit('8')" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xl font-bold">8</button>
+                <button type="button" onclick="pressPinDigit('9')" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xl font-bold">9</button>
+                <button type="button" onclick="closeStealthPinModal()" class="py-3 rounded-xl bg-slate-800/60 hover:bg-red-900/50 text-sm font-bold text-slate-400">✕</button>
+                <button type="button" onclick="pressPinDigit('0')" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xl font-bold">0</button>
+                <button type="button" onclick="clearPinDigits()" class="py-3 rounded-xl bg-slate-800/60 hover:bg-slate-700 text-sm font-bold text-slate-400">⌫</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 4: MANAGEMENT PANEL (NO RESTRICTED WORDS)                       -->
+    <!-- ===================================================================== -->
+    <div id="managementModal" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-lg overflow-y-auto p-3 sm:p-6">
+        <div class="max-w-5xl mx-auto bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden my-2">
+            <!-- Top Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 bg-slate-950 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-white">කළමනාකරණ පුවරුව</h2>
+                </div>
+                <button type="button" onclick="closeManagementModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-red-600 text-white text-sm font-bold transition">
+                    වසන්න ✕
+                </button>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <div class="flex border-b border-slate-800 bg-slate-900/60 overflow-x-auto">
+                <button type="button" onclick="switchMgmtTab('gifts')" id="tabBtn-gifts" class="mgmt-tab px-5 py-3.5 text-sm font-bold border-b-2 border-amber-400 text-amber-400 whitespace-nowrap">
+                    තෑගි කළමනාකරණය
+                </button>
+                <button type="button" onclick="switchMgmtTab('records')" id="tabBtn-records" class="mgmt-tab px-5 py-3.5 text-sm font-bold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap">
+                    පාරිභෝගික වාර්තා සහ ලොක්
+                </button>
+                <button type="button" onclick="switchMgmtTab('settings')" id="tabBtn-settings" class="mgmt-tab px-5 py-3.5 text-sm font-bold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap">
+                    සැකසුම්
+                </button>
+            </div>
+
+            <!-- TAB 1: GIFTS MANAGER -->
+            <div id="mgmtTab-gifts" class="p-4 sm:p-6">
+                <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 sm:p-5 mb-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <h3 id="giftFormTitle" class="text-base sm:text-lg font-bold text-amber-300">නව තෑග්ගක් එකතු කරන්න</h3>
+                        <span id="editingGiftBadge" class="hidden text-xs font-bold px-3 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">සංස්කරණ මාදිලිය</span>
+                    </div>
+                    <input type="hidden" id="editGiftId" value="">
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1.5">තෑග්ගෙ නම</label>
+                            <input id="giftNameInput" type="text" placeholder="උදා: පාසල් බෑගය" class="w-full bg-slate-900 border border-slate-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1.5">තෑගි කාණ්ඩය (1 - 6)</label>
+                            <select id="giftCategorySelect" onchange="toggleCategoryScheduleFields()" class="w-full bg-slate-900 border border-slate-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                                <option value="1">1 - මෙම තෑගි සෑම දිනුමකම 2 න් 1 ක් විය යුතුය</option>
+                                <option value="2">2 - මෙම තෑගි සෑම දිනුමකම 2 න් 1 ක් විය යුතුය</option>
+                                <option value="3">3 - මෙම තෑගි දිනුම් ඇදීම් 3 න් 3 ට ඇඩ් විය යුතුය</option>
+                                <option value="4">4 - මෙම තෑගි දිනුම් වාර 10 කට 1 ක් පැමිණිය යුතුයි</option>
+                                <option value="5">5 - කුමන දිනයේ කීවෙනි වාරයටද කියා තීරණය කළ හැකි විය යුතුය</option>
+                                <option value="6">6 - කුමන දිනයේ කීවෙනි වාරයටද කියා තීරණය කළ හැකි විය යුතුය</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1.5">තෑග්ගෙ ෆොටෝ එක (ගොනුවක් තෝරන්න)</label>
+                            <div class="flex items-center gap-3">
+                                <input id="giftPhotoFile" type="file" accept="image/*" onchange="handleGiftPhotoUpload(event)" class="block w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-amber-500 file:text-slate-950 hover:file:bg-amber-400 cursor-pointer">
+                                <img id="giftPhotoPreview" src="" alt="" class="hidden w-12 h-12 rounded-xl object-cover border border-slate-700 shrink-0">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1.5">හෝ ෆොටෝ සබැඳිය (Image URL)</label>
+                            <input id="giftPhotoUrlInput" type="url" oninput="handleGiftPhotoUrlInput()" placeholder="https://example.com/gift.jpg" class="w-full bg-slate-900 border border-slate-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                        </div>
+
+                        <div id="scheduleFieldsBox" class="hidden md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-900/90 p-3.5 rounded-xl border border-amber-500/30">
+                            <div>
+                                <label class="block text-xs font-semibold text-amber-300 mb-1">දිනය (YYYY-MM-DD)</label>
+                                <input id="giftTargetDate" type="date" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white num-font">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-amber-300 mb-1">කීවෙනි වාරයටද</label>
+                                <input id="giftTargetTurn" type="number" min="1" placeholder="උදා: 5" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white num-font">
+                            </div>
+                        </div>
+
+                        <div class="md:col-span-2 flex items-center justify-between bg-slate-900/70 border border-slate-800 rounded-xl px-4 py-2.5">
+                            <div>
+                                <p class="text-xs font-bold text-slate-200">දිනුම් ඇදීමේ තත්ත්වය (සක්‍රීය / අක්‍රීය)</p>
+                                <p class="text-[11px] text-slate-400">අක්‍රීය කළහොත් දිනුම් ඇදීමට එක් නොවේ; නමුත් ස්ලයිඩ් ෂෝ එකේ දිස්වේ</p>
+                            </div>
+                            <label class="inline-flex items-center gap-2 cursor-pointer">
+                                <input id="giftActiveCheckbox" type="checkbox" checked class="w-4 h-4 accent-amber-400 rounded">
+                                <span class="text-xs font-bold text-amber-300">දිනුම් ඇදීමට සක්‍රීයයි</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <p id="giftFormFeedback" class="hidden text-xs text-red-400 font-semibold mt-2.5"></p>
+
+                    <div class="flex flex-wrap items-center gap-3 mt-4">
+                        <button type="button" onclick="saveGift()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-extrabold transition">
+                            තෑග්ග සුරකින්න
+                        </button>
+                        <button type="button" id="cancelEditGiftBtn" onclick="resetGiftForm()" class="hidden px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-bold transition">
+                            සංස්කරණය අවලංගු කරන්න
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                    <h3 class="text-base font-bold text-slate-200">ඇතුළත් කර ඇති තෑගි (<span id="totalGiftsCount" class="num-font">0</span>)</h3>
+                    <div class="flex items-center gap-2">
+                        <label for="mgmtCategoryFilter" class="text-xs text-slate-400 font-semibold">කාණ්ඩය:</label>
+                        <select id="mgmtCategoryFilter" onchange="renderMgmtGiftsList()" class="bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-1.5 text-xs text-white outline-none">
+                            <option value="all">සියලුම කාණ්ඩ (1-6)</option>
+                            <option value="1">කාණ්ඩය 1</option>
+                            <option value="2">කාණ්ඩය 2</option>
+                            <option value="3">කාණ්ඩය 3</option>
+                            <option value="4">කාණ්ඩය 4</option>
+                            <option value="5">කාණ්ඩය 5</option>
+                            <option value="6">කාණ්ඩය 6</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="mgmtGiftsList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                    <!-- Gifts list injected here -->
+                </div>
+            </div>
+
+            <!-- TAB 2: CUSTOMER RECORDS & LOCK MANAGEMENT -->
+            <div id="mgmtTab-records" class="hidden p-4 sm:p-6 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold text-amber-300">පාරිභෝගික වාර්තා සහ ලොක් පාලනය</h3>
+                        <p class="text-xs text-slate-400 mt-0.5">ලොක් වී ඇති අංක නැවත විවෘත කිරීමට, වාර්තා CSV ලෙස බාගත කිරීමට හෝ සෙවීමට හැක.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="exportCustomerRecordsCsv()" class="px-3.5 py-2 rounded-xl bg-emerald-900/60 hover:bg-emerald-600 text-emerald-200 hover:text-white text-xs font-extrabold border border-emerald-700/70 transition">
+                            CSV බාගත කරන්න
+                        </button>
+                        <button type="button" onclick="unlockAllNumbers()" class="px-3.5 py-2 rounded-xl bg-amber-900/60 hover:bg-amber-600 text-amber-200 hover:text-white text-xs font-extrabold border border-amber-700/70 transition">
+                            සියලුම ලොක් ඉවත් කරන්න
+                        </button>
+                        <button type="button" onclick="clearCustomerRecords()" class="px-3.5 py-2 rounded-xl bg-red-900/60 hover:bg-red-600 text-red-200 hover:text-white text-xs font-extrabold border border-red-700/70 transition">
+                            වාර්තා හිස් කරන්න
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Summary Cards + Search -->
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                    <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+                        <p class="text-xs text-slate-400">ලොක් වී ඇති කුඩා අංක</p>
+                        <p id="lockedSubCountStat" class="text-xl font-black text-amber-400 num-font mt-0.5">0 / 2500</p>
+                    </div>
+                    <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+                        <p class="text-xs text-slate-400">සම්පූර්ණ ලොක් කොටු</p>
+                        <p id="lockedOuterCountStat" class="text-xl font-black text-red-400 num-font mt-0.5">0 / 100</p>
+                    </div>
+                    <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+                        <p class="text-xs text-slate-400">මුළු පාරිභෝගික වාර්තා</p>
+                        <p id="totalRecordsCountStat" class="text-xl font-black text-emerald-400 num-font mt-0.5">0</p>
+                    </div>
+                    <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5 flex items-center">
+                        <input id="recordSearchInput" type="text" oninput="renderCustomerRecordsTable()" placeholder="නම / දුරකථන / බිල් අංකය සොයන්න..." class="w-full bg-slate-900 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-white outline-none">
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto bg-slate-950/60 border border-slate-800 rounded-2xl">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-800 text-xs text-slate-400 bg-slate-950">
+                                <th class="py-3 px-3.5">කොටුව ➔ අංකය</th>
+                                <th class="py-3 px-3.5">පාරිභෝගිකයාගේ නම</th>
+                                <th class="py-3 px-3.5">දුරකථන අංකය</th>
+                                <th class="py-3 px-3.5">බිල්පත් අංකය</th>
+                                <th class="py-3 px-3.5">දිනාගත් තෑග්ග</th>
+                                <th class="py-3 px-3.5">දිනය / වේලාව</th>
+                                <th class="py-3 px-3.5 text-right">ලොක් පාලනය</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customerRecordsBody" class="divide-y divide-slate-800/70 text-xs sm:text-sm">
+                            <!-- Records injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 3: SETTINGS -->
+            <div id="mgmtTab-settings" class="hidden p-4 sm:p-6 space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+                        <p class="text-xs text-slate-400">මුළු දිනුම් වාර ගණන</p>
+                        <p id="statTotalDraws" class="text-3xl font-black text-amber-400 num-font mt-1">0</p>
+                    </div>
+                    <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+                        <p class="text-xs text-slate-400">අද දිනයේ දිනුම් වාර (<span id="statTodayDate" class="num-font"></span>)</p>
+                        <p id="statTodayDraws" class="text-3xl font-black text-emerald-400 num-font mt-1">0</p>
+                    </div>
+                    <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 flex flex-col justify-center">
+                        <button type="button" onclick="resetDrawCounters()" class="w-full py-2.5 rounded-xl bg-red-900/50 hover:bg-red-600 text-red-200 hover:text-white text-xs font-bold border border-red-800 transition">
+                            දිනුම් වාර ගණන 0 කරන්න
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Custom Logo Upload -->
+                <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 sm:p-5">
+                    <h3 class="text-base font-bold text-slate-200 mb-2">ලාංඡනය (Logo) වෙනස් කිරීම</h3>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <input type="file" accept="image/*" onchange="handleLogoUpload(event)" class="text-xs text-slate-400 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-slate-800 file:text-white hover:file:bg-slate-700 cursor-pointer">
+                        <button type="button" onclick="resetDefaultLogo()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300">
+                            මුල් ලාංඡනය භාවිතා කරන්න
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Change 4-Digit Secret Number -->
+                <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 sm:p-5">
+                    <h3 class="text-base font-bold text-slate-200 mb-2">ඉලක්කම් 4 ක රහස්‍ය අංකය වෙනස් කිරීම</h3>
+                    <div class="flex items-center gap-3 max-w-xs">
+                        <input id="newPinInput" type="text" maxlength="4" pattern="[0-9]*" inputmode="numeric" placeholder="නව අංක 4" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-center text-lg font-bold tracking-widest num-font text-white outline-none">
+                        <button type="button" onclick="updateAccessPin()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-extrabold shrink-0">
+                            සුරකින්න
+                        </button>
+                    </div>
+                    <p id="pinUpdateFeedback" class="text-xs text-emerald-400 mt-2"></p>
+                </div>
+
+                <!-- Reset Sample Gifts -->
+                <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 sm:p-5">
+                    <h3 class="text-base font-bold text-slate-200 mb-2">පෙරනිමි තෑගි නැවත පිහිටුවීම</h3>
+                    <button type="button" onclick="restoreSampleGifts()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-amber-300 border border-slate-700">
+                        පෙරනිමි තෑගි 8 නැවත ඇතුළත් කරන්න
+                    </button>
+                </div>
+
+                <!-- Backup & Restore JSON for Google Sites / Cross-Device Sync -->
+                <div class="bg-slate-950/80 border border-amber-500/30 rounded-2xl p-4 sm:p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <h3 class="text-base font-bold text-amber-300">දත්ත Backup / Restore (JSON)</h3>
+                        <span id="storageBackendBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 num-font"></span>
+                    </div>
+                    <p class="text-xs text-slate-400 mb-3 leading-relaxed">
+                        Google Sites වැනි sandboxed iframe පරිසරයකදී හෝ වෙනත් බ්‍රවුසරයකට/උපාංගයකට සියලුම තෑගි, කාණ්ඩ, ලොක් සහ පාරිභෝගික වාර්තා ස්ථිරව ගෙනයාමට JSON Backup ගොනුවක් බාගත කරන්න (Export) හෝ පසුව Import කරන්න.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button type="button" onclick="exportBackupJson()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition">
+                            Backup බාගත කරන්න (Export JSON)
+                        </button>
+                        <button type="button" onclick="triggerImportBackupJson()" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold transition">
+                            Backup ඇතුළත් කරන්න (Import JSON)
+                        </button>
+                        <input id="backupJsonFileInput" type="file" accept=".json,application/json" onchange="handleImportBackupJson(event)" class="hidden">
+                    </div>
+                    <p id="backupStatusMsg" class="text-xs font-semibold mt-2.5 text-emerald-300"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- COMPLETE SELF-CONTAINED JAVASCRIPT ENGINE                             -->
+    <!-- ===================================================================== -->
+    <script>
+        const STORAGE_KEY = 'one_team_bookshop_2027_gifts_v3';
+        const WINDOW_NAME_PREFIX = 'BOOKSHOP_2027_STATE_V3:';
+        const HASH_STATE_KEY = 'bookshop2027=';
+        let memoryFallbackStore = null;
+        let activeStorageMode = 'Memory';
+
+        function createSampleGiftSvg(bg1, bg2, emoji) {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+                <defs>
+                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="${bg1}"/>
+                        <stop offset="100%" stop-color="${bg2}"/>
+                    </linearGradient>
+                </defs>
+                <rect width="400" height="300" rx="24" fill="url(#g)"/>
+                <circle cx="200" cy="145" r="82" fill="rgba(255,255,255,0.18)"/>
+                <text x="200" y="172" font-size="90" text-anchor="middle">${emoji}</text>
+            </svg>`;
+            return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+        }
+
+        function buildDefaultGifts() {
+            return [
+                { id: 'g1', name: 'පාසල් බෑගය', photo: createSampleGiftSvg('#1d4ed8', '#3b82f6', '🎒'), category: 1, targetDate: '', targetTurn: null, active: true },
+                { id: 'g2', name: 'පාට පැන්සල් පෙට්ටිය', photo: createSampleGiftSvg('#b91c1c', '#ef4444', '🖍️'), category: 1, targetDate: '', targetTurn: null, active: true },
+                { id: 'g3', name: 'වතුර බෝතලය', photo: createSampleGiftSvg('#047857', '#10b981', '🧴'), category: 2, targetDate: '', targetTurn: null, active: true },
+                { id: 'g4', name: 'ජ්‍යාමිතික උපකරණ පෙට්ටිය', photo: createSampleGiftSvg('#6d28d9', '#8b5cf6', '📐'), category: 2, targetDate: '', targetTurn: null, active: true },
+                { id: 'g5', name: 'CR පොත් කට්ටලය', photo: createSampleGiftSvg('#b45309', '#f59e0b', '📚'), category: 3, targetDate: '', targetTurn: null, active: true },
+                { id: 'g6', name: 'කෑම පෙට්ටිය', photo: createSampleGiftSvg('#0f766e', '#14b8a6', '🍱'), category: 3, targetDate: '', targetTurn: null, active: true },
+                { id: 'g7', name: 'විද්‍යාත්මක කැල්කියුලේටරය', photo: createSampleGiftSvg('#374151', '#6b7280', '🖩'), category: 4, targetDate: '', targetTurn: null, active: true },
+                { id: 'g8', name: 'ටැබ්ලට් පරිගණකය', photo: createSampleGiftSvg('#be185d', '#ec4899', '📱'), category: 5, targetDate: '', targetTurn: null, active: true }
+            ];
+        }
+
+        const DEFAULT_STATE = {
+            pin: '4619',
+            customLogo: '',
+            totalDraws: 0,
+            dailyDraws: {},
+            lockedNumbers: {},
+            customerRecords: [],
+            gifts: buildDefaultGifts()
+        };
+
+        let appState = loadState();
+        let slideIndex = 0;
+        let slideTimer = null;
+        let lightboxIndex = 0;
+        let selected100Num = null;
+        let selected25Num = null;
+        let currentCustomer = null;
+        let current3Gifts = [];
+        let giftPickedThisRound = false;
+        let tempUploadedPhotoDataUrl = '';
+
+        let logoClickCount = 0;
+        let logoClickResetTimer = null;
+        let enteredPinBuffer = '';
+
+        function normalizeLoadedState(parsed) {
+            if (!parsed || typeof parsed !== 'object') {
+                return JSON.parse(JSON.stringify(DEFAULT_STATE));
+            }
+            const normalizedGifts = Array.isArray(parsed.gifts) && parsed.gifts.length > 0
+                ? parsed.gifts.map(g => ({
+                    ...g,
+                    category: Number(g.category) || 1,
+                    targetDate: g.targetDate || '',
+                    targetTurn: g.targetTurn ? Number(g.targetTurn) : null,
+                    active: g.active !== false
+                }))
+                : buildDefaultGifts();
+
+            return {
+                pin: /^\d{4}$/.test(String(parsed.pin || '')) ? String(parsed.pin) : '4619',
+                customLogo: typeof parsed.customLogo === 'string' ? parsed.customLogo : '',
+                totalDraws: Number(parsed.totalDraws) || 0,
+                dailyDraws: parsed.dailyDraws && typeof parsed.dailyDraws === 'object' ? parsed.dailyDraws : {},
+                lockedNumbers: parsed.lockedNumbers && typeof parsed.lockedNumbers === 'object' ? parsed.lockedNumbers : {},
+                customerRecords: Array.isArray(parsed.customerRecords) ? parsed.customerRecords : [],
+                gifts: normalizedGifts
+            };
+        }
+
+        function readLocalStorageSafe() {
+            try {
+                if (typeof window.localStorage !== 'undefined') {
+                    const testKey = '__bookshop2027_test__';
+                    window.localStorage.setItem(testKey, '1');
+                    window.localStorage.removeItem(testKey);
+                    return window.localStorage.getItem(STORAGE_KEY);
+                }
+            } catch (e) {
+                return null;
+            }
+            return null;
+        }
+
+        function writeLocalStorageSafe(jsonStr) {
+            try {
+                if (typeof window.localStorage !== 'undefined') {
+                    window.localStorage.setItem(STORAGE_KEY, jsonStr);
+                    return true;
+                }
+            } catch (e) {
+                return false;
+            }
+            return false;
+        }
+
+        function readWindowNameSafe() {
+            try {
+                if (typeof window.name === 'string' && window.name.startsWith(WINDOW_NAME_PREFIX)) {
+                    return decodeURIComponent(window.name.slice(WINDOW_NAME_PREFIX.length));
+                }
+            } catch (e) {
+                return null;
+            }
+            return null;
+        }
+
+        function writeWindowNameSafe(jsonStr) {
+            try {
+                // Keep window.name safe for moderately sized payloads (e.g., < 1.8MB)
+                const encoded = encodeURIComponent(jsonStr);
+                if (encoded.length < 1800000) {
+                    window.name = WINDOW_NAME_PREFIX + encoded;
+                    return true;
+                }
+            } catch (e) {
+                return false;
+            }
+            return false;
+        }
+
+        function readHashSafe() {
+            try {
+                const h = window.location.hash || '';
+                const idx = h.indexOf(HASH_STATE_KEY);
+                if (idx !== -1) {
+                    const rawPart = h.slice(idx + HASH_STATE_KEY.length).split('&')[0];
+                    if (rawPart) {
+                        return decodeURIComponent(rawPart);
+                    }
+                }
+            } catch (e) {
+                return null;
+            }
+            return null;
+        }
+
+        function writeHashSafe(jsonStr) {
+            try {
+                // Only write compact state into URL hash so long URLs don't break browsers
+                if (jsonStr.length <= 24000) {
+                    const encoded = encodeURIComponent(jsonStr);
+                    const currentHash = window.location.hash || '';
+                    const cleaned = currentHash.replace(new RegExp(`${HASH_STATE_KEY}[^&]*`), '').replace(/^#&?/, '');
+                    const nextHash = cleaned ? `#${cleaned}&${HASH_STATE_KEY}${encoded}` : `#${HASH_STATE_KEY}${encoded}`;
+                    if (typeof window.history !== 'undefined' && window.history.replaceState) {
+                        window.history.replaceState(null, '', nextHash);
+                    } else {
+                        window.location.hash = nextHash;
+                    }
+                    return true;
+                }
+            } catch (e) {
+                return false;
+            }
+            return false;
+        }
+
+        function readCookieSafe() {
+            try {
+                const cookies = document.cookie ? document.cookie.split(';') : [];
+                const prefix = STORAGE_KEY + '=';
+                for (let i = 0; i < cookies.length; i++) {
+                    const c = cookies[i].trim();
+                    if (c.indexOf(prefix) === 0) {
+                        return decodeURIComponent(c.slice(prefix.length));
+                    }
+                }
+            } catch (e) {
+                return null;
+            }
+            return null;
+        }
+
+        function writeCookieSafe(jsonStr) {
+            try {
+                if (jsonStr.length <= 3200) {
+                    const maxAge = 60 * 60 * 24 * 365;
+                    document.cookie = `${STORAGE_KEY}=${encodeURIComponent(jsonStr)}; max-age=${maxAge}; path=/; SameSite=Lax`;
+                    return true;
+                }
+            } catch (e) {
+                return false;
+            }
+            return false;
+        }
+
+        function loadState() {
+            const candidates = [];
+
+            const lsRaw = readLocalStorageSafe();
+            if (lsRaw) candidates.push({ source: 'localStorage', raw: lsRaw });
+
+            const wnRaw = readWindowNameSafe();
+            if (wnRaw) candidates.push({ source: 'window.name', raw: wnRaw });
+
+            const hashRaw = readHashSafe();
+            if (hashRaw) candidates.push({ source: 'URL Hash', raw: hashRaw });
+
+            const cookieRaw = readCookieSafe();
+            if (cookieRaw) candidates.push({ source: 'Cookie', raw: cookieRaw });
+
+            for (let i = 0; i < candidates.length; i++) {
+                try {
+                    const parsed = JSON.parse(candidates[i].raw);
+                    const normalized = normalizeLoadedState(parsed);
+                    memoryFallbackStore = normalized;
+                    activeStorageMode = candidates[i].source;
+                    // Re-sync across available layers so a refresh after clearing one layer stays intact
+                    writeLocalStorageSafe(JSON.stringify(normalized));
+                    writeWindowNameSafe(JSON.stringify(normalized));
+                    return normalized;
+                } catch (e) {
+                    console.error(`Error parsing state from ${candidates[i].source}:`, e);
+                }
+            }
+
+            if (memoryFallbackStore) {
+                activeStorageMode = 'Memory';
+                return normalizeLoadedState(memoryFallbackStore);
+            }
+
+            activeStorageMode = 'Memory';
+            return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        }
+
+        function saveState() {
+            const normalized = normalizeLoadedState(appState);
+            appState = normalized;
+            memoryFallbackStore = JSON.parse(JSON.stringify(normalized));
+            const serialized = JSON.stringify(normalized);
+
+            const lsOk = writeLocalStorageSafe(serialized);
+            const wnOk = writeWindowNameSafe(serialized);
+            writeHashSafe(serialized);
+            writeCookieSafe(serialized);
+
+            if (lsOk && wnOk) {
+                activeStorageMode = 'localStorage + window.name';
+            } else if (lsOk) {
+                activeStorageMode = 'localStorage';
+            } else if (wnOk) {
+                activeStorageMode = 'window.name (Sandbox)';
+            } else {
+                activeStorageMode = 'Memory / Session';
+            }
+            updateStorageBadge();
+        }
+
+        function updateStorageBadge() {
+            const badge = document.getElementById('storageBackendBadge');
+            if (badge) {
+                badge.textContent = `Storage: ${activeStorageMode}`;
+            }
+        }
+
+        function exportBackupJson() {
+            const statusEl = document.getElementById('backupStatusMsg');
+            try {
+                const payload = {
+                    app: '2027 පොත් ලයිස්තුවට තෑගි',
+                    version: 3,
+                    exportedAt: new Date().toISOString(),
+                    state: normalizeLoadedState(appState)
+                };
+                const jsonStr = JSON.stringify(payload, null, 2);
+                const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `bookshop_2027_backup_${getTodayStr()}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+
+                if (statusEl) {
+                    statusEl.className = 'text-xs font-semibold mt-2.5 text-emerald-300';
+                    statusEl.textContent = 'JSON Backup ගොනුව සාර්ථකව බාගත කරන ලදී!';
+                }
+            } catch (e) {
+                console.error('Export JSON failed:', e);
+                if (statusEl) {
+                    statusEl.className = 'text-xs font-semibold mt-2.5 text-red-400';
+                    statusEl.textContent = 'JSON Backup බාගත කිරීමේදී දෝෂයක් ඇති විය.';
+                }
+            }
+        }
+
+        function triggerImportBackupJson() {
+            const input = document.getElementById('backupJsonFileInput');
+            if (input) {
+                input.value = '';
+                input.click();
+            }
+        }
+
+        function handleImportBackupJson(event) {
+            const file = event.target.files && event.target.files[0];
+            const statusEl = document.getElementById('backupStatusMsg');
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    const stateCandidate = (parsed && parsed.state && typeof parsed.state === 'object')
+                        ? parsed.state
+                        : parsed;
+                    appState = normalizeLoadedState(stateCandidate);
+                    saveState();
+                    applyLogoDisplay();
+                    renderSlideshow();
+                    render100Grid();
+                    renderMgmtGiftsList();
+                    renderCustomerRecordsTable();
+                    refreshStatsView();
+                    if (statusEl) {
+                        statusEl.className = 'text-xs font-semibold mt-2.5 text-emerald-300';
+                        statusEl.textContent = 'Backup දත්ත සාර්ථකව Restore කරන ලදී!';
+                    }
+                } catch (err) {
+                    console.error('Import JSON failed:', err);
+                    if (statusEl) {
+                        statusEl.className = 'text-xs font-semibold mt-2.5 text-red-400';
+                        statusEl.textContent = 'වලංගු නොවන JSON ගොනුවකි. කරුණාකර නිවැරදි Backup ගොනුවක් තෝරන්න.';
+                    }
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function getTodayStr() {
+            const d = new Date();
+            const yyyy = d.getFullYear();
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            return `${yyyy}-${mm}-${dd}`;
+        }
+
+        function applyLogoDisplay() {
+            const img = document.getElementById('customLogoImg');
+            const svg = document.getElementById('defaultLogoSvg');
+            if (!img || !svg) return;
+            if (appState.customLogo) {
+                img.src = appState.customLogo;
+                img.classList.remove('hidden');
+                svg.classList.add('hidden');
+            } else {
+                img.classList.add('hidden');
+                svg.classList.remove('hidden');
+            }
+        }
+
+        // =====================================================================
+        // 4-CARD GIFT SLIDESHOW & FULL-SCREEN LIGHTBOX
+        // =====================================================================
+        function getSlideshowGifts() {
+            return Array.isArray(appState.gifts) ? appState.gifts : [];
+        }
+
+        function getActiveDrawGifts() {
+            return (appState.gifts || []).filter(g => g.active !== false);
+        }
+
+        function renderSlideshow() {
+            const grid = document.getElementById('slideshowGrid');
+            if (!grid) return;
+            const gifts = getSlideshowGifts();
+            if (!gifts || gifts.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-8 text-slate-400 text-sm">තෑගි ඇතුළත් කර නොමැත</div>`;
+                return;
+            }
+
+            slideIndex = slideIndex % gifts.length;
+            const count = Math.min(4, gifts.length);
+            let cardsHtml = '';
+            for (let i = 0; i < count; i++) {
+                const idx = (slideIndex + i) % gifts.length;
+                const g = gifts[idx];
+                cardsHtml += `
+                    <div onclick="openLightbox(${idx})" class="cursor-pointer group bg-slate-950/90 border border-slate-800 hover:border-amber-400/80 rounded-2xl overflow-hidden shadow-md transition-all duration-300 transform hover:-translate-y-1 flex flex-col">
+                        <div class="aspect-[4/3] bg-slate-900 overflow-hidden">
+                            <img src="${g.photo}" alt="${escapeHtml(g.name)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-2.5 sm:p-3 text-center bg-slate-950 flex-1 flex items-center justify-center">
+                            <p class="text-xs sm:text-sm font-bold text-slate-100 group-hover:text-amber-300 line-clamp-2 transition-colors">${escapeHtml(g.name)}</p>
+                        </div>
+                    </div>
+                `;
+            }
+            grid.innerHTML = cardsHtml;
+        }
+
+        function nextSlide() {
+            const gifts = getSlideshowGifts();
+            if (!gifts.length) return;
+            slideIndex = (slideIndex + 1) % gifts.length;
+            renderSlideshow();
+        }
+
+        function prevSlide() {
+            const gifts = getSlideshowGifts();
+            if (!gifts.length) return;
+            slideIndex = (slideIndex - 1 + gifts.length) % gifts.length;
+            renderSlideshow();
+        }
+
+        function startSlideshowAutoplay() {
+            if (slideTimer) clearInterval(slideTimer);
+            slideTimer = setInterval(() => {
+                const lb = document.getElementById('lightboxModal');
+                if (lb && lb.classList.contains('hidden')) {
+                    nextSlide();
+                }
+            }, 3500);
+        }
+
+        function openLightbox(idx) {
+            const gifts = getSlideshowGifts();
+            if (!gifts.length) return;
+            lightboxIndex = idx % gifts.length;
+            updateLightboxContent();
+            document.getElementById('lightboxModal').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightboxModal').classList.add('hidden');
+        }
+
+        function nextLightbox() {
+            const gifts = getSlideshowGifts();
+            if (!gifts.length) return;
+            lightboxIndex = (lightboxIndex + 1) % gifts.length;
+            updateLightboxContent();
+        }
+
+        function prevLightbox() {
+            const gifts = getSlideshowGifts();
+            if (!gifts.length) return;
+            lightboxIndex = (lightboxIndex - 1 + gifts.length) % gifts.length;
+            updateLightboxContent();
+        }
+
+        function updateLightboxContent() {
+            const gifts = getSlideshowGifts();
+            const g = gifts[lightboxIndex];
+            if (!g) return;
+            document.getElementById('lightboxImg').src = g.photo;
+            document.getElementById('lightboxTitle').textContent = g.name;
+            document.getElementById('lightboxCounter').textContent = `${lightboxIndex + 1} / ${gifts.length}`;
+        }
+
+        // =====================================================================
+        // STEP 1: 00 TO 99 MAIN GRID & LOCK LOGIC
+        // =====================================================================
+        function getLockedInnerList(outerStr) {
+            if (!appState.lockedNumbers) appState.lockedNumbers = {};
+            return Array.isArray(appState.lockedNumbers[outerStr]) ? appState.lockedNumbers[outerStr] : [];
+        }
+
+        function isOuterFullyLocked(outerStr) {
+            return getLockedInnerList(outerStr).length >= 25;
+        }
+
+        function isInnerLocked(outerStr, innerStr) {
+            return getLockedInnerList(outerStr).includes(innerStr);
+        }
+
+        function render100Grid() {
+            const container = document.getElementById('grid100');
+            if (!container) return;
+
+            let html = '';
+            for (let i = 0; i < 100; i++) {
+                const label = String(i).padStart(2, '0');
+                const lockedCount = getLockedInnerList(label).length;
+                const isFull = lockedCount >= 25;
+                const remaining = 25 - lockedCount;
+
+                if (isFull) {
+                    html += `
+                        <button type="button" disabled title="මෙම කොටුවේ අංක 25ම ලොක් වී ඇත" class="num-font py-3 sm:py-3.5 px-1 rounded-xl bg-red-950/50 text-red-400/70 font-extrabold text-base sm:text-lg border border-red-800/60 cursor-not-allowed flex flex-col items-center justify-center opacity-75">
+                            <span class="line-through">${label}</span>
+                            <span class="text-[10px] leading-tight mt-0.5 text-red-400 font-bold">🔒 25/25</span>
+                        </button>
+                    `;
+                } else {
+                    html += `
+                        <button type="button" onclick="selectFrom100('${label}')" class="group num-font py-3 sm:py-3.5 px-1 rounded-xl bg-gradient-to-b from-slate-800 to-slate-900 hover:from-amber-400 hover:to-yellow-500 text-amber-200 hover:text-slate-950 font-black text-base sm:text-xl border ${lockedCount > 0 ? 'border-amber-400/70' : 'border-slate-700'} hover:border-amber-300 shadow-md transition-all duration-150 transform hover:-translate-y-0.5 active:scale-95 flex flex-col items-center justify-center">
+                            <span>${label}</span>
+                            <span class="text-[10px] leading-tight mt-0.5 ${lockedCount > 0 ? 'text-amber-400' : 'text-slate-400'} group-hover:text-slate-900 font-bold">${remaining}/25</span>
+                        </button>
+                    `;
+                }
+            }
+            container.innerHTML = html;
+        }
+
+        // =====================================================================
+        // STEP 2: 01 TO 25 SUB-NUMBERS GRID
+        // =====================================================================
+        function selectFrom100(numStr) {
+            if (isOuterFullyLocked(numStr)) return;
+            selected100Num = numStr;
+            document.getElementById('selected100Badge').textContent = numStr;
+
+            const grid25 = document.getElementById('grid25');
+            let html = '';
+            for (let i = 1; i <= 25; i++) {
+                const n = String(i).padStart(2, '0');
+                const locked = isInnerLocked(numStr, n);
+                if (locked) {
+                    html += `
+                        <button type="button" disabled title="මෙම අංකය දැනටමත් තෝරාගෙන ඇත" class="num-font py-4 sm:py-5 rounded-2xl bg-red-950/45 text-red-400/60 font-black text-base sm:text-xl border border-red-900/50 cursor-not-allowed flex flex-col items-center justify-center opacity-75">
+                            <span class="line-through">${n}</span>
+                            <span class="text-[10px] font-bold text-red-400 mt-0.5">🔒 ලොක්</span>
+                        </button>
+                    `;
+                } else {
+                    html += `
+                        <button type="button" onclick="selectFrom25('${n}')" class="num-font py-4 sm:py-5 rounded-2xl bg-gradient-to-b from-indigo-900 to-slate-900 hover:from-amber-400 hover:to-yellow-500 text-amber-200 hover:text-slate-950 font-black text-lg sm:text-2xl border border-indigo-500/50 hover:border-amber-300 shadow-lg transition-all duration-150 transform hover:scale-105 active:scale-95">
+                            ${n}
+                        </button>
+                    `;
+                }
+            }
+            grid25.innerHTML = html;
+
+            document.getElementById('step1View').classList.add('hidden');
+            document.getElementById('step2View').classList.remove('hidden');
+        }
+
+        function resetToStep1() {
+            selected100Num = null;
+            selected25Num = null;
+            currentCustomer = null;
+            giftPickedThisRound = false;
+            render100Grid();
+            document.getElementById('step2View').classList.add('hidden');
+            document.getElementById('step3View').classList.add('hidden');
+            document.getElementById('step1View').classList.remove('hidden');
+        }
+
+        // =====================================================================
+        // STEP 3: CUSTOMER DETAILS MODAL & SUBMISSION
+        // =====================================================================
+        function selectFrom25(numStr) {
+            if (!selected100Num || isInnerLocked(selected100Num, numStr)) return;
+            selected25Num = numStr;
+            document.getElementById('modalSelectedOuter').textContent = selected100Num;
+            document.getElementById('modalSelected25').textContent = numStr;
+            document.getElementById('custNameInput').value = '';
+            document.getElementById('custPhoneInput').value = '';
+            document.getElementById('custBillInput').value = '';
+            document.getElementById('custFormError').classList.add('hidden');
+            document.getElementById('customerDetailsModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('custNameInput').focus(), 80);
+        }
+
+        function closeCustomerModal() {
+            document.getElementById('customerDetailsModal').classList.add('hidden');
+        }
+
+        function submitCustomerDetails(event) {
+            event.preventDefault();
+            const name = document.getElementById('custNameInput').value.trim();
+            const phone = document.getElementById('custPhoneInput').value.trim();
+            const billNo = document.getElementById('custBillInput').value.trim().toUpperCase();
+            const errorEl = document.getElementById('custFormError');
+
+            if (!name || name.length < 2) {
+                errorEl.textContent = 'කරුණාකර පාරිභෝගිකයාගේ නම නිවැරදිව ඇතුළත් කරන්න.';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+            const cleanedPhone = phone.replace(/[\s\-+]/g, '');
+            if (!/^\d{9,12}$/.test(cleanedPhone)) {
+                errorEl.textContent = 'කරුණාකර වලංගු දුරකථන අංකයක් (ඉලක්කම් 9-12) ඇතුළත් කරන්න.';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+            if (!billNo) {
+                errorEl.textContent = 'කරුණාකර බිල්පත් අංකය ඇතුළත් කරන්න.';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            errorEl.classList.add('hidden');
+            currentCustomer = { name, phone, billNo };
+            closeCustomerModal();
+
+            const nextTotalDraw = (appState.totalDraws || 0) + 1;
+            const today = getTodayStr();
+            const nextDailyTurn = (appState.dailyDraws[today] || 0) + 1;
+
+            current3Gifts = computeThreeGiftsForDraw(nextTotalDraw, today, nextDailyTurn);
+            renderStep3Gifts();
+        }
+
+        // =====================================================================
+        // STEP 4: 6-CATEGORY GIFT SELECTION & FINAL REVEAL
+        // =====================================================================
+        function pickRandomFrom(arr) {
+            if (!arr || arr.length === 0) return null;
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        function computeThreeGiftsForDraw(drawNumber, todayDate, todayTurnNumber) {
+            const activeGifts = getActiveDrawGifts();
+            const pool = activeGifts;
+            const fallbackGift = pool[0] || {
+                id: 'fallback',
+                name: 'දිනුම් තෑග්ගක් නොමැත',
+                photo: createSampleGiftSvg('#475569', '#1e293b', '🎁'),
+                category: 1
+            };
+
+            if (pool.length === 0) {
+                return [fallbackGift, fallbackGift, fallbackGift];
+            }
+
+            const cat1 = pool.filter(g => Number(g.category) === 1);
+            const cat2 = pool.filter(g => Number(g.category) === 2);
+            const cat3 = pool.filter(g => Number(g.category) === 3);
+            const cat4 = pool.filter(g => Number(g.category) === 4);
+            const cat5 = pool.filter(g => Number(g.category) === 5);
+            const cat6 = pool.filter(g => Number(g.category) === 6);
+
+            // 1st visible gift: Category 1 (1 in every 2 wins)
+            const visible1 = pickRandomFrom(cat1) || pickRandomFrom(pool) || fallbackGift;
+            // 2nd visible gift: Category 2 (1 in every 2 wins)
+            let visible2 = pickRandomFrom(cat2) || pickRandomFrom(pool) || fallbackGift;
+            if (pool.length > 1 && visible2.id === visible1.id && cat2.length === 0) {
+                visible2 = pool.find(g => g.id !== visible1.id) || visible2;
+            }
+
+            // 3rd hidden mystery gift: Categories 5 & 6 -> Category 4 (every 10th) -> Category 3 (every 3rd)
+            let hiddenGift = null;
+            const scheduledCat5 = cat5.find(g => g.targetDate === todayDate && Number(g.targetTurn) === Number(todayTurnNumber));
+            const scheduledCat6 = cat6.find(g => g.targetDate === todayDate && Number(g.targetTurn) === Number(todayTurnNumber));
+
+            if (scheduledCat5) {
+                hiddenGift = scheduledCat5;
+            } else if (scheduledCat6) {
+                hiddenGift = scheduledCat6;
+            } else if (drawNumber > 0 && drawNumber % 10 === 0 && cat4.length > 0) {
+                hiddenGift = pickRandomFrom(cat4);
+            } else if (drawNumber > 0 && drawNumber % 3 === 0 && cat3.length > 0) {
+                hiddenGift = pickRandomFrom(cat3);
+            } else {
+                hiddenGift = pickRandomFrom(cat3) || pickRandomFrom(pool) || fallbackGift;
+            }
+
+            return [visible1, visible2, hiddenGift];
+        }
+
+        function renderStep3Gifts() {
+            giftPickedThisRound = false;
+            document.getElementById('step2View').classList.add('hidden');
+            document.getElementById('step3View').classList.remove('hidden');
+            document.getElementById('winnerFooter').classList.add('hidden');
+
+            document.getElementById('selectedOuterBadge').textContent = selected100Num;
+            document.getElementById('selected25Badge').textContent = selected25Num;
+            document.getElementById('activeCustomerBadge').textContent = currentCustomer ? `${currentCustomer.name} (${currentCustomer.billNo})` : '';
+
+            const grid = document.getElementById('threeGiftsGrid');
+            grid.innerHTML = current3Gifts.map((gift, idx) => {
+                if (idx === 2) {
+                    return `
+                        <div onclick="chooseFinalGift(2)" class="cursor-pointer group mystery-glow bg-gradient-to-b from-amber-950/75 via-slate-900 to-slate-950 border-2 border-amber-400/80 hover:border-amber-300 rounded-3xl overflow-hidden shadow-xl transition-all duration-300 transform hover:-translate-y-1.5 flex flex-col">
+                            <div class="aspect-[4/3] flex flex-col items-center justify-center p-5 bg-gradient-to-br from-amber-500/15 to-purple-900/20 relative">
+                                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-amber-500/20 border-2 border-amber-400/60 flex items-center justify-center animate-float text-5xl sm:text-6xl shadow-inner font-black text-amber-300">
+                                    ?
+                                </div>
+                                <span class="mt-3 text-xs font-bold uppercase tracking-wider text-amber-300">තෝරා බලන්න</span>
+                            </div>
+                            <div class="p-4 text-center bg-slate-950/95 border-t border-amber-500/25 flex-1 flex items-center justify-center">
+                                <h3 class="text-lg sm:text-xl font-black text-amber-300 group-hover:text-amber-200">සැඟවුණු තෑග්ග</h3>
+                            </div>
+                        </div>
+                    `;
+                }
+                return `
+                    <div onclick="chooseFinalGift(${idx})" class="cursor-pointer group bg-slate-950/95 border-2 border-slate-700 hover:border-amber-400 rounded-3xl overflow-hidden shadow-xl transition-all duration-300 transform hover:-translate-y-1.5 flex flex-col">
+                        <div class="aspect-[4/3] bg-slate-900 overflow-hidden relative">
+                            <img src="${gift.photo}" alt="${escapeHtml(gift.name)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-4 text-center bg-slate-950 flex-1 flex items-center justify-center">
+                            <h3 class="text-base sm:text-lg font-extrabold text-white group-hover:text-amber-300 transition-colors">${escapeHtml(gift.name)}</h3>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function chooseFinalGift(chosenIdx) {
+            if (giftPickedThisRound || !currentCustomer) return;
+            giftPickedThisRound = true;
+
+            const wonGift = current3Gifts[chosenIdx];
+
+            // Permanently lock (selected100Num, selected25Num)
+            if (!appState.lockedNumbers) appState.lockedNumbers = {};
+            if (!Array.isArray(appState.lockedNumbers[selected100Num])) {
+                appState.lockedNumbers[selected100Num] = [];
+            }
+            if (!appState.lockedNumbers[selected100Num].includes(selected25Num)) {
+                appState.lockedNumbers[selected100Num].push(selected25Num);
+            }
+
+            // Increment draw counters
+            const today = getTodayStr();
+            appState.totalDraws = (appState.totalDraws || 0) + 1;
+            appState.dailyDraws[today] = (appState.dailyDraws[today] || 0) + 1;
+
+            // Record customer entry
+            if (!appState.customerRecords) appState.customerRecords = [];
+            const now = new Date();
+            const timeStr = `${today} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            appState.customerRecords.unshift({
+                id: 'rec_' + Date.now(),
+                outerNum: selected100Num,
+                innerNum: selected25Num,
+                name: currentCustomer.name,
+                phone: currentCustomer.phone,
+                billNo: currentCustomer.billNo,
+                giftName: wonGift.name,
+                timestamp: timeStr
+            });
+
+            saveState();
+
+            // Reveal all 3 cards
+            const grid = document.getElementById('threeGiftsGrid');
+            grid.innerHTML = current3Gifts.map((gift, idx) => {
+                const isWinner = (idx === chosenIdx);
+                return `
+                    <div class="rounded-3xl overflow-hidden transition-all duration-500 flex flex-col ${isWinner ? 'border-4 border-amber-400 ring-4 ring-amber-400/30 scale-[1.03] bg-slate-900 shadow-2xl' : 'border border-slate-800 opacity-45 scale-95 bg-slate-950'}">
+                        <div class="aspect-[4/3] bg-slate-900 overflow-hidden relative">
+                            <img src="${gift.photo}" alt="${escapeHtml(gift.name)}" class="w-full h-full object-cover">
+                            ${isWinner ? `<div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-black shadow">ඔබේ තෑග්ග!</div>` : ''}
+                            ${idx === 2 ? `<div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-purple-600 text-white text-xs font-bold shadow">සැඟවුණු තෑග්ග</div>` : ''}
+                        </div>
+                        <div class="p-4 text-center flex-1 flex items-center justify-center">
+                            <h3 class="text-base sm:text-lg font-extrabold ${isWinner ? 'text-amber-300' : 'text-slate-400'}">${escapeHtml(gift.name)}</h3>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('wonGiftTitle').textContent = wonGift.name;
+            document.getElementById('winnerFooter').classList.remove('hidden');
+
+            if (typeof confetti === 'function') {
+                confetti({ particleCount: 95, spread: 75, origin: { y: 0.65 } });
+            }
+        }
+
+        // =====================================================================
+        // STEALTH 7-CLICK LOGO TRIGGER & PIN MODAL
+        // =====================================================================
+        function setupStealthLogoTrigger() {
+            const trigger = document.getElementById('brandLogoTrigger');
+            if (!trigger) return;
+            trigger.addEventListener('click', () => {
+                logoClickCount++;
+                if (logoClickResetTimer) clearTimeout(logoClickResetTimer);
+                logoClickResetTimer = setTimeout(() => {
+                    logoClickCount = 0;
+                }, 4000);
+
+                if (logoClickCount >= 7) {
+                    logoClickCount = 0;
+                    openStealthPinModal();
+                }
+            });
+        }
+
+        function openStealthPinModal() {
+            enteredPinBuffer = '';
+            document.getElementById('pinErrorMsg').textContent = '';
+            updatePinDots();
+            document.getElementById('stealthPinModal').classList.remove('hidden');
+        }
+
+        function closeStealthPinModal() {
+            document.getElementById('stealthPinModal').classList.add('hidden');
+        }
+
+        function pressPinDigit(digit) {
+            if (enteredPinBuffer.length >= 4) return;
+            enteredPinBuffer += digit;
+            updatePinDots();
+
+            if (enteredPinBuffer.length === 4) {
+                if (enteredPinBuffer === appState.pin) {
+                    setTimeout(() => {
+                        closeStealthPinModal();
+                        openManagementModal();
+                    }, 150);
+                } else {
+                    document.getElementById('pinErrorMsg').textContent = 'වැරදි අංකයකි';
+                    setTimeout(() => {
+                        enteredPinBuffer = '';
+                        document.getElementById('pinErrorMsg').textContent = '';
+                        updatePinDots();
+                    }, 650);
+                }
+            }
+        }
+
+        function clearPinDigits() {
+            enteredPinBuffer = enteredPinBuffer.slice(0, -1);
+            updatePinDots();
+        }
+
+        function updatePinDots() {
+            const dots = document.getElementById('pinDotsDisplay').children;
+            for (let i = 0; i < 4; i++) {
+                if (i < enteredPinBuffer.length) {
+                    dots[i].classList.remove('bg-slate-700');
+                    dots[i].classList.add('bg-amber-400', 'scale-125');
+                } else {
+                    dots[i].classList.add('bg-slate-700');
+                    dots[i].classList.remove('bg-amber-400', 'scale-125');
+                }
+            }
+        }
+
+        // =====================================================================
+        // MANAGEMENT PANEL (GIFTS, CUSTOMER RECORDS/LOCKS, SETTINGS)
+        // =====================================================================
+        function openManagementModal() {
+            renderMgmtGiftsList();
+            renderCustomerRecordsTable();
+            refreshStatsView();
+            document.getElementById('managementModal').classList.remove('hidden');
+        }
+
+        function closeManagementModal() {
+            document.getElementById('managementModal').classList.add('hidden');
+            renderSlideshow();
+            if (!document.getElementById('step1View').classList.contains('hidden')) {
+                render100Grid();
+            } else if (!document.getElementById('step2View').classList.contains('hidden') && selected100Num) {
+                selectFrom100(selected100Num);
+            }
+        }
+
+        function switchMgmtTab(tabName) {
+            ['gifts', 'records', 'settings'].forEach(t => {
+                document.getElementById(`mgmtTab-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`tabBtn-${t}`);
+                btn.classList.remove('border-amber-400', 'text-amber-400');
+                btn.classList.add('border-transparent', 'text-slate-400');
+            });
+            document.getElementById(`mgmtTab-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tabBtn-${tabName}`);
+            activeBtn.classList.add('border-amber-400', 'text-amber-400');
+            activeBtn.classList.remove('border-transparent', 'text-slate-400');
+            if (tabName === 'records') renderCustomerRecordsTable();
+            if (tabName === 'settings') refreshStatsView();
+        }
+
+        function toggleCategoryScheduleFields() {
+            const cat = Number(document.getElementById('giftCategorySelect').value);
+            const box = document.getElementById('scheduleFieldsBox');
+            if (cat === 5 || cat === 6) {
+                box.classList.remove('hidden');
+            } else {
+                box.classList.add('hidden');
+            }
+        }
+
+        function handleGiftPhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const img = new Image();
+                img.onload = function () {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 600;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) {
+                            h = Math.round((h * maxDim) / w);
+                            w = maxDim;
+                        } else {
+                            w = Math.round((w * maxDim) / h);
+                            h = maxDim;
+                        }
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    tempUploadedPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+                    document.getElementById('giftPhotoUrlInput').value = '';
+
+                    const preview = document.getElementById('giftPhotoPreview');
+                    preview.src = tempUploadedPhotoDataUrl;
+                    preview.classList.remove('hidden');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleGiftPhotoUrlInput() {
+            const url = document.getElementById('giftPhotoUrlInput').value.trim();
+            const preview = document.getElementById('giftPhotoPreview');
+            if (url) {
+                tempUploadedPhotoDataUrl = url;
+                document.getElementById('giftPhotoFile').value = '';
+                preview.src = url;
+                preview.classList.remove('hidden');
+            } else if (!document.getElementById('editGiftId').value) {
+                tempUploadedPhotoDataUrl = '';
+                preview.src = '';
+                preview.classList.add('hidden');
+            }
+        }
+
+        function saveGift() {
+            const editId = document.getElementById('editGiftId').value;
+            const name = document.getElementById('giftNameInput').value.trim();
+            const category = Number(document.getElementById('giftCategorySelect').value);
+            const targetDate = document.getElementById('giftTargetDate').value;
+            const targetTurnRaw = document.getElementById('giftTargetTurn').value;
+            const targetTurn = targetTurnRaw ? Number(targetTurnRaw) : null;
+            const isActive = document.getElementById('giftActiveCheckbox').checked;
+            const urlInput = document.getElementById('giftPhotoUrlInput').value.trim();
+            const feedbackEl = document.getElementById('giftFormFeedback');
+
+            if (!name) {
+                feedbackEl.textContent = 'කරුණාකර තෑග්ගෙ නම ඇතුළත් කරන්න.';
+                feedbackEl.classList.remove('hidden');
+                return;
+            }
+            if ((category === 5 || category === 6) && (!targetDate || !targetTurn || targetTurn < 1)) {
+                feedbackEl.textContent = 'කාණ්ඩය 5 හෝ 6 සඳහා දිනය සහ වාරය (1 හෝ ඊට වැඩි) ඇතුළත් කරන්න.';
+                feedbackEl.classList.remove('hidden');
+                return;
+            }
+
+            feedbackEl.classList.add('hidden');
+            const chosenPhoto = tempUploadedPhotoDataUrl || urlInput;
+
+            if (editId) {
+                const idx = appState.gifts.findIndex(g => g.id === editId);
+                if (idx !== -1) {
+                    appState.gifts[idx].name = name;
+                    appState.gifts[idx].category = category;
+                    appState.gifts[idx].targetDate = (category === 5 || category === 6) ? targetDate : '';
+                    appState.gifts[idx].targetTurn = (category === 5 || category === 6) ? targetTurn : null;
+                    appState.gifts[idx].active = isActive;
+                    if (chosenPhoto) {
+                        appState.gifts[idx].photo = chosenPhoto;
+                    }
+                }
+            } else {
+                const photo = chosenPhoto || createSampleGiftSvg('#d97706', '#f59e0b', '🎁');
+                appState.gifts.push({
+                    id: 'g_' + Date.now(),
+                    name,
+                    photo,
+                    category,
+                    targetDate: (category === 5 || category === 6) ? targetDate : '',
+                    targetTurn: (category === 5 || category === 6) ? targetTurn : null,
+                    active: isActive
+                });
+            }
+
+            saveState();
+            resetGiftForm();
+            renderMgmtGiftsList();
+            renderSlideshow();
+        }
+
+        function editGift(id) {
+            const g = appState.gifts.find(item => item.id === id);
+            if (!g) return;
+
+            document.getElementById('giftFormTitle').textContent = 'තෑග්ගෙ විස්තර සංස්කරණය කරන්න';
+            document.getElementById('editingGiftBadge').classList.remove('hidden');
+            document.getElementById('giftFormFeedback').classList.add('hidden');
+            document.getElementById('editGiftId').value = g.id;
+            document.getElementById('giftNameInput').value = g.name;
+            document.getElementById('giftCategorySelect').value = String(g.category);
+            document.getElementById('giftTargetDate').value = g.targetDate || '';
+            document.getElementById('giftTargetTurn').value = g.targetTurn || '';
+            document.getElementById('giftActiveCheckbox').checked = g.active !== false;
+            document.getElementById('giftPhotoUrlInput').value = (g.photo && !g.photo.startsWith('data:')) ? g.photo : '';
+            document.getElementById('giftPhotoFile').value = '';
+            tempUploadedPhotoDataUrl = '';
+
+            const preview = document.getElementById('giftPhotoPreview');
+            preview.src = g.photo;
+            preview.classList.remove('hidden');
+
+            toggleCategoryScheduleFields();
+            document.getElementById('cancelEditGiftBtn').classList.remove('hidden');
+            document.getElementById('giftNameInput').focus();
+        }
+
+        function toggleGiftActive(id) {
+            const g = appState.gifts.find(item => item.id === id);
+            if (!g) return;
+            g.active = g.active === false ? true : false;
+            saveState();
+            renderMgmtGiftsList();
+            renderSlideshow();
+        }
+
+        function deleteGift(id) {
+            if (document.getElementById('editGiftId').value === id) {
+                resetGiftForm();
+            }
+            appState.gifts = appState.gifts.filter(g => g.id !== id);
+            saveState();
+            renderMgmtGiftsList();
+            renderSlideshow();
+        }
+
+        function resetGiftForm() {
+            document.getElementById('giftFormTitle').textContent = 'නව තෑග්ගක් එකතු කරන්න';
+            document.getElementById('editingGiftBadge').classList.add('hidden');
+            document.getElementById('giftFormFeedback').classList.add('hidden');
+            document.getElementById('editGiftId').value = '';
+            document.getElementById('giftNameInput').value = '';
+            document.getElementById('giftCategorySelect').value = '1';
+            document.getElementById('giftTargetDate').value = '';
+            document.getElementById('giftTargetTurn').value = '';
+            document.getElementById('giftActiveCheckbox').checked = true;
+            document.getElementById('giftPhotoUrlInput').value = '';
+            document.getElementById('giftPhotoFile').value = '';
+            tempUploadedPhotoDataUrl = '';
+
+            const preview = document.getElementById('giftPhotoPreview');
+            preview.src = '';
+            preview.classList.add('hidden');
+
+            toggleCategoryScheduleFields();
+            document.getElementById('cancelEditGiftBtn').classList.add('hidden');
+        }
+
+        function getCategoryLabel(cat, date, turn) {
+            const map = {
+                1: '1: සෑම දිනුමකම 2 න් 1 ක්',
+                2: '2: සෑම දිනුමකම 2 න් 1 ක්',
+                3: '3: දිනුම් ඇදීම් 3 න් 3 ට',
+                4: '4: දිනුම් වාර 10 කට 1 ක්',
+                5: `5: නියමිත වාරය (${date || '-'} / #${turn || '-'})`,
+                6: `6: නියමිත වාරය (${date || '-'} / #${turn || '-'})`
+            };
+            return map[cat] || `කාණ්ඩය ${cat}`;
+        }
+
+        function renderMgmtGiftsList() {
+            const list = document.getElementById('mgmtGiftsList');
+            const filterVal = document.getElementById('mgmtCategoryFilter')?.value || 'all';
+            const filteredGifts = filterVal === 'all'
+                ? appState.gifts
+                : appState.gifts.filter(g => Number(g.category) === Number(filterVal));
+
+            document.getElementById('totalGiftsCount').textContent = filteredGifts.length;
+
+            if (!filteredGifts.length) {
+                list.innerHTML = `<p class="col-span-full text-center text-slate-500 text-sm py-6">තෑගි කිසිවක් ඇතුළත් කර නොමැත.</p>`;
+                return;
+            }
+
+            list.innerHTML = filteredGifts.map(g => {
+                const isActive = g.active !== false;
+                return `
+                    <div class="bg-slate-950/90 border ${isActive ? 'border-slate-800' : 'border-slate-800/60 opacity-65'} rounded-2xl p-3 flex items-center gap-3">
+                        <img src="${g.photo}" alt="${escapeHtml(g.name)}" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-slate-800">
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center justify-between gap-1.5">
+                                <h4 class="text-sm font-bold text-white truncate">${escapeHtml(g.name)}</h4>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${isActive ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-slate-800 text-slate-400'}">
+                                    ${isActive ? 'සක්‍රීයයි' : 'අක්‍රීයයි'}
+                                </span>
+                            </div>
+                            <span class="inline-block mt-1 text-[11px] font-semibold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/25">
+                                ${escapeHtml(getCategoryLabel(g.category, g.targetDate, g.targetTurn))}
+                            </span>
+                            <div class="flex flex-wrap items-center gap-2 mt-2">
+                                <button type="button" onclick="editGift('${g.id}')" class="text-xs font-bold text-sky-400 hover:text-sky-300">විස්තර වෙනස් කරන්න</button>
+                                <span class="text-slate-700">|</span>
+                                <button type="button" onclick="toggleGiftActive('${g.id}')" class="text-xs font-bold text-amber-300 hover:text-amber-200">${isActive ? 'සඟවන්න' : 'පෙන්වන්න'}</button>
+                                <span class="text-slate-700">|</span>
+                                <button type="button" onclick="deleteGift('${g.id}')" class="text-xs font-bold text-red-400 hover:text-red-300">ඉවත් කරන්න</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderCustomerRecordsTable() {
+            const tbody = document.getElementById('customerRecordsBody');
+            const allRecords = appState.customerRecords || [];
+            const query = (document.getElementById('recordSearchInput')?.value || '').trim().toLowerCase();
+
+            let totalLockedSub = 0;
+            let totalLockedOuter = 0;
+            for (let i = 0; i < 100; i++) {
+                const label = String(i).padStart(2, '0');
+                const cnt = getLockedInnerList(label).length;
+                totalLockedSub += cnt;
+                if (cnt >= 25) totalLockedOuter++;
+            }
+            document.getElementById('lockedSubCountStat').textContent = `${totalLockedSub} / 2500`;
+            document.getElementById('lockedOuterCountStat').textContent = `${totalLockedOuter} / 100`;
+            document.getElementById('totalRecordsCountStat').textContent = `${allRecords.length}`;
+
+            const records = query
+                ? allRecords.filter(r =>
+                    (r.name || '').toLowerCase().includes(query) ||
+                    (r.phone || '').toLowerCase().includes(query) ||
+                    (r.billNo || '').toLowerCase().includes(query) ||
+                    (r.giftName || '').toLowerCase().includes(query) ||
+                    `${r.outerNum}-${r.innerNum}`.includes(query)
+                )
+                : allRecords;
+
+            if (records.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="py-8 text-center text-slate-500 text-sm">පාරිභෝගික වාර්තා හමු නොවීය</td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = records.map(rec => {
+                const stillLocked = isInnerLocked(rec.outerNum, rec.innerNum);
+                return `
+                    <tr class="hover:bg-slate-900/60 transition">
+                        <td class="py-3 px-3.5 font-extrabold num-font text-amber-300 whitespace-nowrap">
+                            ${escapeHtml(rec.outerNum)} ➔ ${escapeHtml(rec.innerNum)}
+                        </td>
+                        <td class="py-3 px-3.5 font-bold text-white">${escapeHtml(rec.name)}</td>
+                        <td class="py-3 px-3.5 num-font text-slate-300">${escapeHtml(rec.phone)}</td>
+                        <td class="py-3 px-3.5 num-font text-emerald-300 font-semibold">${escapeHtml(rec.billNo)}</td>
+                        <td class="py-3 px-3.5 text-amber-200 font-semibold">${escapeHtml(rec.giftName)}</td>
+                        <td class="py-3 px-3.5 num-font text-slate-400 text-xs whitespace-nowrap">${escapeHtml(rec.timestamp)}</td>
+                        <td class="py-3 px-3.5 text-right whitespace-nowrap">
+                            ${stillLocked
+                                ? `<button type="button" onclick="unlockSingleNumber('${escapeHtml(rec.outerNum)}', '${escapeHtml(rec.innerNum)}')" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-slate-950 text-xs font-bold border border-amber-500/40 transition">🔒 ලොක් ඉවත් කරන්න</button>`
+                                : `<span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 text-xs font-semibold">විවෘතයි</span>`
+                            }
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function unlockSingleNumber(outerStr, innerStr) {
+            if (appState.lockedNumbers && Array.isArray(appState.lockedNumbers[outerStr])) {
+                appState.lockedNumbers[outerStr] = appState.lockedNumbers[outerStr].filter(n => n !== innerStr);
+                if (appState.lockedNumbers[outerStr].length === 0) {
+                    delete appState.lockedNumbers[outerStr];
+                }
+                saveState();
+                renderCustomerRecordsTable();
+                render100Grid();
+            }
+        }
+
+        function unlockAllNumbers() {
+            appState.lockedNumbers = {};
+            saveState();
+            renderCustomerRecordsTable();
+            render100Grid();
+        }
+
+        function clearCustomerRecords() {
+            appState.customerRecords = [];
+            saveState();
+            renderCustomerRecordsTable();
+        }
+
+        function exportCustomerRecordsCsv() {
+            const records = appState.customerRecords || [];
+            if (records.length === 0) return;
+            const headers = ['Outer Box', 'Inner Number', 'Customer Name', 'Phone Number', 'Bill Number', 'Won Gift', 'Timestamp'];
+            const rows = records.map(r => [
+                `"${(r.outerNum || '').replace(/"/g, '""')}"`,
+                `"${(r.innerNum || '').replace(/"/g, '""')}"`,
+                `"${(r.name || '').replace(/"/g, '""')}"`,
+                `"${(r.phone || '').replace(/"/g, '""')}"`,
+                `"${(r.billNo || '').replace(/"/g, '""')}"`,
+                `"${(r.giftName || '').replace(/"/g, '""')}"`,
+                `"${(r.timestamp || '').replace(/"/g, '""')}"`
+            ].join(','));
+            const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `2027_booklist_gifts_${getTodayStr()}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function refreshStatsView() {
+            const today = getTodayStr();
+            document.getElementById('statTotalDraws').textContent = appState.totalDraws || 0;
+            document.getElementById('statTodayDate').textContent = today;
+            document.getElementById('statTodayDraws').textContent = appState.dailyDraws[today] || 0;
+            updateStorageBadge();
+        }
+
+        function resetDrawCounters() {
+            appState.totalDraws = 0;
+            appState.dailyDraws = {};
+            saveState();
+            refreshStatsView();
+        }
+
+        function handleLogoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                appState.customLogo = e.target.result;
+                saveState();
+                applyLogoDisplay();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetDefaultLogo() {
+            appState.customLogo = '';
+            saveState();
+            applyLogoDisplay();
+        }
+
+        function updateAccessPin() {
+            const val = document.getElementById('newPinInput').value.trim();
+            const feedback = document.getElementById('pinUpdateFeedback');
+            if (/^\d{4}$/.test(val)) {
+                appState.pin = val;
+                saveState();
+                document.getElementById('newPinInput').value = '';
+                feedback.textContent = 'නව ඉලක්කම් 4 සාර්ථකව සුරකින ලදී!';
+                setTimeout(() => feedback.textContent = '', 2500);
+            } else {
+                feedback.textContent = 'කරුණාකර ඉලක්කම් 4 ක් ඇතුළත් කරන්න.';
+            }
+        }
+
+        function restoreSampleGifts() {
+            appState.gifts = buildDefaultGifts();
+            saveState();
+            renderSlideshow();
+            renderMgmtGiftsList();
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // =====================================================================
+        // INITIALIZE APP IMMEDIATELY ON DOM READY / WINDOW LOAD
+        // =====================================================================
+        function initApp() {
+            applyLogoDisplay();
+            updateStorageBadge();
+            renderSlideshow();
+            render100Grid();
+            startSlideshowAutoplay();
+            setupStealthLogoTrigger();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
